@@ -18,6 +18,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: hourly-operations
@@ -78,3 +79,20 @@ jobs:
           git diff --cached --quiet || git commit -m "bot: published $(date -u +%FT%H%MZ)"
           git pull --rebase -q origin main
           git push
+
+      - name: 投稿ネタの残りを確認（少なければIssueで知らせる）
+        continue-on-error: true   # 通知の失敗で投稿の実行を失敗扱いにしない
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python -m bot.cli stock-check | tee "$RUNNER_TEMP/stock.txt"
+          TITLE="【要対応】承認済みの投稿ネタが残り少ない"
+          NUM=$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          if head -1 "$RUNNER_TEMP/stock.txt" | grep -q '^LOW'; then
+            if [ -z "$NUM" ]; then
+              gh api "repos/$REPO/issues" -f title="$TITLE" -f body="$(cat "$RUNNER_TEMP/stock.txt")" --jq '"Issue #\(.number) を作成"'
+            fi
+          elif [ -n "$NUM" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$NUM" -f state=closed --jq '"Issue #\(.number) を閉じた（補充済み）"'
+          fi

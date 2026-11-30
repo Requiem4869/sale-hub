@@ -101,6 +101,15 @@ def next_due(posts: list[dict], log: FeedLog, cfg: dict, now: datetime) -> dict 
     return None
 
 
+def remaining_stock(posts: list[dict], log: FeedLog, now: datetime) -> list[dict]:
+    """まだ投稿できる承認済みのネタ（未投稿で、日付指定がないか、日付が前日以降のもの）。
+    前日分を含めるのは、取りこぼし救済で翌日に投稿されるため。"""
+    yesterday = (now.astimezone(JST).date() - timedelta(days=1)).isoformat()
+    return [p for p in posts
+            if p.get("approved") and p["id"] not in log.data
+            and (not p.get("date") or str(p["date"]) >= yesterday)]
+
+
 def caption_of(post: dict) -> str:
     return post["caption"].rstrip() + "\n\n" + " ".join(post.get("hashtags", []))
 

@@ -5,6 +5,7 @@
   python -m bot.cli status              下書きの状況を表示
   python -m bot.cli preview-feed        情報投稿の画像を一覧画像にまとめる（確認用）
   python -m bot.cli insights            Instagramの数字を集めて state/insights.json に記録
+  python -m bot.cli stock-check         承認済みの投稿ネタの残りを表示（少なければ1行目が LOW）
 """
 from __future__ import annotations
 
@@ -149,6 +150,23 @@ def cmd_check_ig(args, cfg) -> None:
     print(f"投稿枠: {q.text[:300]}")
 
 
+def cmd_stock_check(args, cfg) -> None:
+    """承認済みの投稿ネタの残りを数える。しきい値以下なら1行目を LOW にする（ワークフローがIssueで知らせる）。"""
+    threshold = cfg["publishing"]["instagram"].get("feed_low_stock", 2)
+    now = datetime.now(timezone.utc)
+    left = feed.remaining_stock(feed.load_posts(FEED_YAML), feed.FeedLog(FEED_STATE), now) if FEED_YAML.exists() else []
+    print(f"{'LOW' if len(left) <= threshold else 'OK'} 承認済みで未投稿の投稿ネタ: 残り{len(left)}本（しきい値 {threshold}本以下で通知）")
+    if len(left) <= threshold:
+        print("")
+        print("content/feed.yaml に新しい投稿ネタを追加して approved: true にしてください。")
+        print("ネタが尽きると、投稿日（月・水・金）でも何も投稿されません。")
+        print("補充されて残りがしきい値を超えると、このIssueは自動で閉じます。")
+    print("")
+    print("残っているネタ:" if left else "残っているネタ: なし")
+    for p in left:
+        print(f"- {p['id']}" + (f"（{p['date']} 指定）" if p.get("date") else ""))
+
+
 def cmd_insights(args, cfg) -> None:
     from . import insights
     snap = insights.collect(FEED_STATE, ROOT / "state" / "insights.json", datetime.now(timezone.utc))
@@ -196,9 +214,10 @@ def main() -> None:
     sub.add_parser("check-ig")
     sub.add_parser("refresh-ig")
     sub.add_parser("insights")
+    sub.add_parser("stock-check")
     args = ap.parse_args()
     cfg = load_config()
-    {"run": cmd_run, "publish": cmd_publish, "status": cmd_status, "preview-feed": cmd_preview_feed, "check-ig": cmd_check_ig, "refresh-ig": cmd_refresh_ig, "insights": cmd_insights}[args.cmd](args, cfg)
+    {"run": cmd_run, "publish": cmd_publish, "status": cmd_status, "preview-feed": cmd_preview_feed, "check-ig": cmd_check_ig, "refresh-ig": cmd_refresh_ig, "insights": cmd_insights, "stock-check": cmd_stock_check}[args.cmd](args, cfg)
 
 
 if __name__ == "__main__":

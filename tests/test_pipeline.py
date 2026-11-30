@@ -117,3 +117,19 @@ def test_feed_content_and_schedule(tmp_path):
     assert feed.next_due(posts_, log, cfg, fri)["id"] == posts_[1]["id"]
     posts_[0]["approved"] = False
     assert feed.next_due(posts_[:1], feed.FeedLog(tmp_path / "x.json"), cfg, wed_21) is None, "未承認は投稿しない"
+
+
+def test_feed_remaining_stock(tmp_path):
+    from bot import feed
+    now = datetime(2026, 12, 1, 3, 0, tzinfo=timezone.utc)   # 12/1 12:00 JST
+    posts_ = [
+        {"id": "a", "approved": True},
+        {"id": "b", "approved": True},
+        {"id": "c", "approved": False},
+        {"id": "d", "approved": True, "date": "2026-11-30"},   # 前日分：翌日の救済で出るので数える
+        {"id": "e", "approved": True, "date": "2026-11-29"},   # 2日前：もう出ないので数えない
+        {"id": "f", "approved": True, "date": "2026-12-28"},
+    ]
+    log = feed.FeedLog(tmp_path / "s.json")
+    log.mark("a", "m1", now)
+    assert [p["id"] for p in feed.remaining_stock(posts_, log, now)] == ["b", "d", "f"]

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -183,6 +184,15 @@ def cmd_refresh_ig(args, cfg) -> None:
     res = refresh_ig_token()
     days = int(res.get("expires_in", 0)) // 86400
     if res.get("access_token") and res["access_token"] != old:
+        out = os.environ.get("IG_NEW_TOKEN_FILE")
+        if out:
+            # GitHub Actions 上ではログに出ないようマスクしてからファイルに書き、次のステップでSecretに保存する
+            if os.environ.get("GITHUB_ACTIONS"):
+                print(f"::add-mask::{res['access_token']}")
+            Path(out).write_text(res["access_token"], encoding="utf-8")
+            os.chmod(out, 0o600)
+            print(f"新しいトークンが発行されました（有効 約{days}日）。次のステップでSecretを自動更新します。")
+            return
         print(f"要対応: 新しいトークンが発行されました（有効 約{days}日）。GitHubのSecret IG_ACCESS_TOKEN を更新してください。")
         print("新トークンの先頭8文字のハッシュ:", hashlib.sha256(res["access_token"].encode()).hexdigest()[:8])
         raise SystemExit(1)

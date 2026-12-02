@@ -62,4 +62,4 @@ python -m bot.cli status
 - 投稿日時：`config.yaml` の `feed_days`（月・水・金）と `feed_hour_jst`（20時以降の最初の実行）
 - 画像：毎時の実行で `public/feed/<id>/<n>.jpg` に描画され、GitHub Pagesで公開 → Instagram APIがそのURLから取得
 - 確認：`python -m bot.cli preview-feed` で `preview/` に一覧画像を出力
-- 必要なSecrets：`IG_ACCESS_TOKEN`（長期トークン、約60日ごとに更新）、`IG_USER_ID`（任意）
+- 必要なSecrets：`IG_ACCESS_TOKEN`（長期トークン、毎月1日・15日に refresh-instagram-token が延長し、新しいトークンで自動上書き）、`IG_USER_ID`（任意）、`SECRETS_WRITE_TOKEN`（自動上書き用。このリポジトリの Secrets を Read and write できる fine-grained PAT）

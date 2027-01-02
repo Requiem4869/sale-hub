@@ -13589,7 +13589,7 @@
   "followers": 0,
   "media_count": 34,
   "account_day": {
-   "reach": 49,
+   "reach": 50,
    "profile_views": 0,
    "website_clicks": 0,
    "profile_links_taps": 0,
@@ -13635,7 +13635,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 35
+    "views": 35,
+    "ig_reels_avg_watch_time": 2378
    },
    "pr-autumn-shoes": {
     "posted_at": "2026-10-17T20:07+09:00",
@@ -13655,7 +13656,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 12
+    "views": 12,
+    "ig_reels_avg_watch_time": 1253
    },
    "sneaker-kireime": {
     "posted_at": "2026-10-19T20:18+09:00",
@@ -13665,7 +13667,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 7
+    "views": 7,
+    "ig_reels_avg_watch_time": 3379
    },
    "rainy-shoes": {
     "posted_at": "2026-10-21T20:11+09:00",
@@ -13675,7 +13678,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 13
+    "views": 13,
+    "ig_reels_avg_watch_time": 1307
    },
    "autumn-commute": {
     "posted_at": "2026-10-23T20:11+09:00",
@@ -13685,7 +13689,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 49
+    "views": 49,
+    "ig_reels_avg_watch_time": 3063
    },
    "boots-types": {
     "posted_at": "2026-10-26T20:13+09:00",
@@ -13695,7 +13700,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 38
+    "views": 38,
+    "ig_reels_avg_watch_time": 2013
    },
    "shoulder-strap": {
     "posted_at": "2026-10-28T20:16+09:00",
@@ -13705,7 +13711,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 12
+    "views": 12,
+    "ig_reels_avg_watch_time": 4336
    },
    "black-friday-prep": {
     "posted_at": "2026-10-30T20:14+09:00",
@@ -13715,7 +13722,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 3
+    "views": 3,
+    "ig_reels_avg_watch_time": 2371
    },
    "amazon-check": {
     "posted_at": "2026-11-02T20:07+09:00",
@@ -13725,7 +13733,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 9
+    "views": 9,
+    "ig_reels_avg_watch_time": 1220
    },
    "bag-color": {
     "posted_at": "2026-11-04T20:08+09:00",
@@ -13735,7 +13744,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 116
+    "views": 116,
+    "ig_reels_avg_watch_time": 4779
    },
    "shoe-care": {
     "posted_at": "2026-11-06T20:07+09:00",
@@ -13745,7 +13755,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 21
+    "views": 21,
+    "ig_reels_avg_watch_time": 1232
    },
    "bf-winter-check": {
     "posted_at": "2026-12-01T07:10+09:00",
@@ -13755,7 +13766,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 3
+    "views": 3,
+    "ig_reels_avg_watch_time": 4491
    },
    "winter-boots-choose": {
     "posted_at": "2026-12-02T20:10+09:00",
@@ -13765,7 +13777,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 11
+    "views": 11,
+    "ig_reels_avg_watch_time": 1557
    },
    "winter-bag-color": {
     "posted_at": "2026-12-04T20:09+09:00",
@@ -13775,7 +13788,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 41
+    "views": 41,
+    "ig_reels_avg_watch_time": 4141
    },
    "coat-shoulder": {
     "posted_at": "2026-12-07T20:09+09:00",
@@ -13785,7 +13799,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 4
+    "views": 4,
+    "ig_reels_avg_watch_time": 2453
    },
    "snow-rain-shoes": {
     "posted_at": "2026-12-09T20:09+09:00",
@@ -13795,7 +13810,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 6
+    "views": 6,
+    "ig_reels_avg_watch_time": 2042
    },
    "knit-bag-friction": {
     "posted_at": "2026-12-11T20:09+09:00",
@@ -13805,7 +13821,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 8
+    "views": 8,
+    "ig_reels_avg_watch_time": 4437
    },
    "year-end-sale-flow": {
     "posted_at": "2026-12-14T20:08+09:00",
@@ -13815,7 +13832,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 0
+    "views": 0,
+    "ig_reels_avg_watch_time": 0
    },
    "winter-feet-color": {
     "posted_at": "2026-12-16T20:08+09:00",
@@ -13825,7 +13843,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 10
+    "views": 10,
+    "ig_reels_avg_watch_time": 1575
    },
    "glove-bag": {
     "posted_at": "2026-12-18T20:08+09:00",
@@ -13835,7 +13854,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 0
+    "views": 0,
+    "ig_reels_avg_watch_time": 0
    },
    "kisei-bag": {
     "posted_at": "2026-12-22T09:25+09:00",
@@ -13845,7 +13865,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 2
+    "views": 2,
+    "ig_reels_avg_watch_time": 1282
    },
    "boots-care": {
     "posted_at": "2026-12-24T11:25+09:00",
@@ -13855,7 +13876,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 3
+    "views": 3,
+    "ig_reels_avg_watch_time": 1317
    },
    "wallet-renew": {
     "posted_at": "2026-12-26T07:46+09:00",
@@ -13865,7 +13887,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 14
+    "views": 14,
+    "ig_reels_avg_watch_time": 3953
    },
    "hatsuuri-prep": {
     "posted_at": "2026-12-29T09:59+09:00",
@@ -13875,7 +13898,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 3
+    "views": 3,
+    "ig_reels_avg_watch_time": 1625
    },
    "fukubukuro-choose": {
     "posted_at": "2026-12-30T20:46+09:00",
@@ -13885,7 +13909,8 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 0
+    "views": 0,
+    "ig_reels_avg_watch_time": 0
    },
    "ny-replace-signs": {
     "posted_at": "2027-01-02T09:20+09:00",
@@ -13895,17 +13920,19 @@
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 4
+    "views": 4,
+    "ig_reels_avg_watch_time": 831
    },
    "hatsuuri-priority": {
     "posted_at": "2027-01-02T09:25+09:00",
-    "reach": 44,
+    "reach": 45,
     "saved": 0,
     "likes": 0,
     "comments": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 47
+    "views": 48,
+    "ig_reels_avg_watch_time": 2192
    }
   }
  }

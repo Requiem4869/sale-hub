@@ -635,7 +635,7 @@
 # ---- 年始セール・1月（2026-11-29 追加） ----
 
 - id: ny-replace-signs
-  approved: false
+  approved: true
   date: "2027-01-01"
   reel_title: "新年に見直したい 靴とバッグの買い替えサイン"
   caption: |
@@ -658,7 +658,7 @@
     - {type: closing, title: "今年もよろしく\nお願いします", body: "靴・バッグの選び方とセール情報を発信中。"}
 
 - id: hatsuuri-priority
-  approved: false
+  approved: true
   reel_title: "初売りで何から買う？"
   caption: |
     初売りは見たい物がたくさんあって迷いますよね。
@@ -679,7 +679,7 @@
     - {type: closing, title: "保存して\n初売りのときに", body: "靴・バッグの選び方とセール情報を発信中。"}
 
 - id: work-bag-reset
-  approved: false
+  approved: true
   reel_title: "仕事始めにバッグの中身を見直す"
   caption: |
     仕事始めのタイミングで、通勤バッグの中身を見直してみませんか？

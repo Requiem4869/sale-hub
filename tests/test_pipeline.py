@@ -133,3 +133,16 @@ def test_feed_remaining_stock(tmp_path):
     log = feed.FeedLog(tmp_path / "s.json")
     log.mark("a", "m1", now)
     assert [p["id"] for p in feed.remaining_stock(posts_, log, now)] == ["b", "d", "f"]
+
+
+def test_feed_forced(tmp_path):
+    import pytest
+    from bot import feed
+    now = datetime(2027, 1, 2, 1, 0, tzinfo=timezone.utc)   # 土曜 10:00 JST・投稿済みの日
+    posts_ = [{"id": "a", "approved": True}, {"id": "b", "approved": True}, {"id": "c", "approved": False}]
+    log = feed.FeedLog(tmp_path / "f.json")
+    log.mark("a", "m1", now)
+    assert feed.forced(posts_, log, "b")["id"] == "b", "1日1件・曜日に関係なく出せる"
+    for bad in ("a", "c", "zzz"):
+        with pytest.raises(SystemExit):
+            feed.forced(posts_, log, bad)

@@ -101,6 +101,19 @@ def next_due(posts: list[dict], log: FeedLog, cfg: dict, now: datetime) -> dict 
     return None
 
 
+def forced(posts: list[dict], log: FeedLog, post_id: str) -> dict:
+    """手動起動で指定されたネタを、曜日・時刻・1日1件の制限に関係なく返す（臨時投稿用）。
+    承認済みで未投稿のものだけ。条件に合わなければ理由つきで止める。"""
+    for p in posts:
+        if p["id"] == post_id:
+            if not p.get("approved"):
+                raise SystemExit(f"臨時投稿 {post_id}: 未承認のため投稿しない")
+            if post_id in log.data:
+                raise SystemExit(f"臨時投稿 {post_id}: 投稿済みのため投稿しない")
+            return p
+    raise SystemExit(f"臨時投稿 {post_id}: content/feed.yaml に見つからない")
+
+
 def remaining_stock(posts: list[dict], log: FeedLog, now: datetime) -> list[dict]:
     """まだ投稿できる承認済みのネタ（未投稿で、日付指定がないか、日付が前日以降のもの）。
     前日分を含めるのは、取りこぼし救済で翌日に投稿されるため。"""

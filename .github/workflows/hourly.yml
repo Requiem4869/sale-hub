@@ -7,7 +7,12 @@ on:
     # GitHubの定期実行は混雑時に数時間間引かれるため、投稿枠（20:00〜23:59 JST = 11〜14時 UTC）は
     # 10分おきに起動して、どれか1回が当たれば投稿できるようにする（1日1件の制限はコード側で担保）
     - cron: "3,13,23,33,43,53 11-14 * * *"
-  workflow_dispatch: {}       # 手動実行ボタン
+  workflow_dispatch:          # 手動実行ボタン
+    inputs:
+      force_feed:
+        description: "臨時投稿するネタのid（空なら通常どおり。曜日・1日1件の制限を無視して今すぐ出す）"
+        required: false
+        default: ""
   # 外部からの確実な起動：Claudeのスケジュールタスクが毎日20:05 JSTに trigger/ を更新してpushする
   # （GitHubの定期実行は混雑時に数時間間引かれるため）。bot自身のpushではこの起動は発生しない
   push:
@@ -71,7 +76,8 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python -m bot.cli publish
+          FORCE_FEED: ${{ inputs.force_feed }}
+        run: python -m bot.cli publish ${FORCE_FEED:+--force-feed "$FORCE_FEED"}
 
       - name: 投稿結果を保存
         run: |

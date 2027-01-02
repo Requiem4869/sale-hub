@@ -82,7 +82,8 @@ def cmd_publish(args, cfg) -> None:
         else:
             log = feed.FeedLog(FEED_STATE)
             posts_ = feed.apply_format_defaults(feed.load_posts(FEED_YAML), cfg)
-            post = feed.next_due(posts_, log, cfg, now)
+            force_id = getattr(args, "force_feed", None)
+            post = feed.forced(posts_, log, force_id) if force_id else feed.next_due(posts_, log, cfg, now)
             if not post:
                 print("情報投稿: 今は投稿枠ではない、または承認済みのストックがない")
             else:
@@ -209,6 +210,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("--mock", action="store_true")
     p = sub.add_parser("publish"); p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--force-feed", metavar="ID", help="臨時投稿：指定した承認済みネタを曜日・1日1件の制限に関係なく今すぐ投稿")
     sub.add_parser("status")
     sub.add_parser("preview-feed")
     sub.add_parser("check-ig")

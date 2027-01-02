@@ -699,7 +699,7 @@
     - {type: closing, title: "保存して\n仕事始めに", body: "靴・バッグの選び方とセール情報を発信中。"}
 
 - id: winter-sale-long-use
-  approved: false
+  approved: true
   reel_title: "冬のセールで長く使える物の選び方"
   caption: |
     年が明けると、冬物が値下がりしやすい時期に入ります。
@@ -721,7 +721,7 @@
     - {type: closing, title: "保存して\nセールのときに", body: "靴・バッグの選び方とセール情報を発信中。"}
 
 - id: shinnenkai-bag
-  approved: false
+  approved: true
   reel_title: "新年会の日のバッグと靴"
   caption: |
     新年会や食事会の日、いつもの通勤バッグのままでいいか迷いませんか？
@@ -737,12 +737,13 @@
   slides:
     - {type: cover, kicker: "仕事帰りでもきちんと", title: ["新年会の日の", "バッグと靴"], items: ["小さめバッグ＋サブバッグ", "置き場所を考える", "お座敷なら脱ぎやすい靴", "足元はきれいめに"]}
     - {type: point, num: "01", heading: "小さめバッグ＋サブバッグ", body: "大きな通勤バッグはお店で置き場所に困ることも。小さめのバッグを持ち、荷物はサブバッグに分けるとすっきりします。", point: "通勤バッグに折りたためるバッグを入れておく"}
+    - {type: point, num: "02", heading: "置き場所を考える", body: "お店では荷物を床に置くことも多く、大きなバッグは置き場所に困りがち。ひざの上や背もたれに置ける大きさだと安心です。", point: "床に置くなら汚れにくい合皮素材を"}
     - {type: point, num: "03", heading: "お座敷なら脱ぎやすい靴", body: "お座敷のお店だと靴を脱ぐことがあります。ファスナーのないブーツやひもの多い靴は、脱ぎ履きに時間がかかります。", point: "お店の席をあらかじめ確認"}
     - {type: point, num: "04", heading: "足元は少しきれいめに", body: "スニーカーよりも、パンプスやきれいめのショートブーツにするだけで、全体がきちんと見えます。", point: "靴の汚れも出かける前にひと拭き"}
     - {type: closing, title: "保存して\nお出かけの日に", body: "靴・バッグの選び方とセール情報を発信中。"}
 
 - id: shoe-size-adjust
-  approved: false
+  approved: true
   reel_title: "買った靴が少し合わないときの調整"
   caption: |
     セールでネットで買った靴、履いてみたら少し大きい・小さい…ということはありませんか？
@@ -761,7 +762,7 @@
     - {type: closing, title: "保存して\n靴が届いたときに", body: "靴・バッグの選び方とセール情報を発信中。"}
 
 - id: haru-saifu
-  approved: false
+  approved: true
   reel_title: "春財布はいつ買う？"
   caption: |
     「春財布」って聞いたことはありますか？
@@ -780,7 +781,7 @@
     - {type: closing, title: "保存して\nお財布選びのときに", body: "靴・バッグ・お財布の選び方とセール情報を発信中。"}
 
 - id: cold-feet-commute
-  approved: false
+  approved: true
   reel_title: "寒い日の通勤 足元の冷え対策"
   caption: |
     1月の朝は一年でいちばん冷えこむ時期。
@@ -801,7 +802,7 @@
     - {type: closing, title: "保存して\n寒い朝に", body: "靴・バッグの選び方とセール情報を発信中。"}
 
 - id: spring-prep-bag
-  approved: false
+  approved: true
   reel_title: "春に向けて今から準備したい靴とバッグ"
   caption: |
     まだ寒い日が続きますが、春物が少しずつ出てくる時期です。

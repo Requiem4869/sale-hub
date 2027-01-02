@@ -3,7 +3,7 @@
 Instagramはフォロワー外への表示をリール中心にしているため、フォロワー0の段階の集客に使う。
 - 各スライド（1080x1350）を縦長キャンバスの中央に置き、上に見出しを入れる（下はInstagramの表示に隠れるので空ける）
 - 1枚あたり約3.5秒、短いフェードでつなぐ
-- 音声は無音トラック（Instagramの楽曲はAPIでは付けられない。付けたい場合はアプリで後から）
+- 音声は自作BGM（bot/bgm.py）。Instagramの楽曲はAPIでは付けられず、自動投稿後に足すこともできないため
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from .bgm import make_bgm
 from .slides import BG, MUTED, PINK, font
 
 RW, RH = 1080, 1920
@@ -47,7 +48,8 @@ def make_reel(slides: list[Path], out_dir: Path, top: str, bottom: str = "") -> 
         cmd = ["ffmpeg", "-y", "-loglevel", "error"]
         for p in frames:
             cmd += ["-loop", "1", "-t", f"{SEC_PER_SLIDE + FADE}", "-i", str(p)]
-        cmd += ["-f", "lavfi", "-t", f"{n * SEC_PER_SLIDE + FADE}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
+        bgm = make_bgm(n * SEC_PER_SLIDE + FADE, Path(tmp) / "bgm.wav")
+        cmd += ["-i", str(bgm)]
         # スライドを順にクロスフェードでつなぐ
         chain, last = [], "[0:v]"
         for i in range(1, n):
@@ -57,6 +59,6 @@ def make_reel(slides: list[Path], out_dir: Path, top: str, bottom: str = "") -> 
         vf = ";".join(chain) + (";" if chain else "") + f"{last}format=yuv420p,fps=30[vout]"
         cmd += ["-filter_complex", vf, "-map", "[vout]", "-map", f"{n}:a",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-profile:v", "high",
-                "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(mp4)]
+                "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(mp4)]
         subprocess.run(cmd, check=True)
     return mp4, cover

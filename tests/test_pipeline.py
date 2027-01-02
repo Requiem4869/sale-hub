@@ -146,3 +146,14 @@ def test_feed_forced(tmp_path):
     for bad in ("a", "c", "zzz"):
         with pytest.raises(SystemExit):
             feed.forced(posts_, log, bad)
+
+
+def test_bgm_length_and_not_silent(tmp_path):
+    import wave
+    import numpy as np
+    from bot.bgm import make_bgm
+    p = make_bgm(14.4, tmp_path / "b.wav")
+    with wave.open(str(p)) as w:
+        assert abs(w.getnframes() / w.getframerate() - 14.4) < 0.01
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
+    assert np.abs(a).max() > 10000, "BGMが無音になっていない"

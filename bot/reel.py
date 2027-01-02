@@ -33,28 +33,31 @@ def _frame(slide: Path, top: str, bottom: str) -> Image.Image:
     return im
 
 
-def make_reel(slides: list[Path], out_dir: Path, top: str, bottom: str = "") -> tuple[Path, Path]:
-    """reel.mp4 と cover.jpg を out_dir に作って返す。"""
+def make_reel(slides: list[Path], out_dir: Path, top: str, bottom: str = "",
+              durations: list[float] | None = None, tops: list[str] | None = None) -> tuple[Path, Path]:
+    """reel.mp4 と cover.jpg を out_dir に作って返す。
+    durations：1枚ごとの表示秒数（省略時は全部 SEC_PER_SLIDE）。tops：1枚ごとの上の見出し（省略時は全部 top）。"""
     out_dir.mkdir(parents=True, exist_ok=True)
     mp4, cover = out_dir / "reel.mp4", out_dir / "cover.jpg"
     with tempfile.TemporaryDirectory() as tmp:
         frames = []
         for i, sp in enumerate(slides):
             p = Path(tmp) / f"{i:02d}.png"
-            _frame(sp, top, bottom).save(p)
+            _frame(sp, tops[i] if tops else top, bottom).save(p)
             frames.append(p)
         Image.open(frames[0]).convert("RGB").save(cover, "JPEG", quality=90)
         n = len(frames)
+        durs = durations or [SEC_PER_SLIDE] * n
         cmd = ["ffmpeg", "-y", "-loglevel", "error"]
-        for p in frames:
-            cmd += ["-loop", "1", "-t", f"{SEC_PER_SLIDE + FADE}", "-i", str(p)]
-        bgm = make_bgm(n * SEC_PER_SLIDE + FADE, Path(tmp) / "bgm.wav")
+        for p, dur in zip(frames, durs):
+            cmd += ["-loop", "1", "-t", f"{dur + FADE}", "-i", str(p)]
+        bgm = make_bgm(sum(durs) + FADE, Path(tmp) / "bgm.wav")
         cmd += ["-i", str(bgm)]
         # スライドを順にクロスフェードでつなぐ
         chain, last = [], "[0:v]"
         for i in range(1, n):
             out = f"[v{i}]"
-            chain.append(f"{last}[{i}:v]xfade=transition=fade:duration={FADE}:offset={i * SEC_PER_SLIDE}{out}")
+            chain.append(f"{last}[{i}:v]xfade=transition=fade:duration={FADE}:offset={sum(durs[:i]):.3f}{out}")
             last = out
         vf = ";".join(chain) + (";" if chain else "") + f"{last}format=yuv420p,fps=30[vout]"
         cmd += ["-filter_complex", vf, "-map", "[vout]", "-map", f"{n}:a",

@@ -86,7 +86,16 @@ def render_slide(s: dict, i: int, n: int, brand: str, handle: str, pr: bool = Fa
     im, d = _base(brand, handle, pr)
     kind = s["type"]
     maxw = W - 144
-    if kind == "cover":
+    if kind == "hook":  # B形式（フック型）の冒頭：問いかけ1行を大きく、画面の中央に
+        f = font("black", 100)
+        lines = _wrap(d, s["text"], f, maxw)
+        lh = 136
+        y = (H - lh * len(lines)) // 2 - 20
+        for ln in lines:
+            d.text(((W - d.textlength(ln, font=f)) / 2, y), ln, font=f, fill=INK)
+            y += lh
+        d.rounded_rectangle([W // 2 - 90, y + 40, W // 2 + 90, y + 52], radius=6, fill=PINK)
+    elif kind == "cover":
         y = 250
         if s.get("kicker"):
             y = _para(d, 72, y, s["kicker"], font("bold", 54), MUTED, maxw, 80) + 10
@@ -102,7 +111,8 @@ def render_slide(s: dict, i: int, n: int, brand: str, handle: str, pr: bool = Fa
     elif kind == "point":
         d.text((72, 280), s["num"], font=font("black", 170), fill=PINK)
         y = _para(d, 72, 520, s["heading"], font("black", 70), INK, maxw, 94)
-        y = _para(d, 72, y + 36, s["body"], font("regular", 40), INK, maxw, 66)
+        if not s.get("compact"):  # compact：B形式では本文を省き、見出しとPOINTだけにする
+            y = _para(d, 72, y + 36, s["body"], font("regular", 40), INK, maxw, 66)
         if s.get("point"):
             lines = _wrap(d, s["point"], font("bold", 38), maxw - 80)
             h = 90 + 54 * len(lines)

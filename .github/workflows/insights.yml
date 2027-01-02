@@ -6,6 +6,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: hourly-operations   # 投稿の実行と記録の書き込みがぶつからないように同じ列に並ぶ
   cancel-in-progress: false
@@ -30,3 +31,18 @@ jobs:
           git diff --cached --quiet || git commit -m "bot: insights $(date -u +%F)"
           git pull --rebase -q origin main
           git push
+      - name: 改善テストの判定（そろったらIssueで知らせる。1回だけ）
+        continue-on-error: true   # 通知の失敗で記録の保存を失敗扱いにしない
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python -m bot.cli ab-report > "$RUNNER_TEMP/ab.txt"
+          cat "$RUNNER_TEMP/ab.txt"
+          TITLE="【判定】リール改善テスト（1月）の結果"
+          if head -1 "$RUNNER_TEMP/ab.txt" | grep -q '^READY'; then
+            NUM=$(gh api "repos/$REPO/issues?state=all&per_page=100" --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+            if [ -z "$NUM" ]; then
+              gh api "repos/$REPO/issues" -f title="$TITLE" -f body="$(tail -n +2 "$RUNNER_TEMP/ab.txt")" --jq '"Issue #\(.number) を作成"'
+            fi
+          fi

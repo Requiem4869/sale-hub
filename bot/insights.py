@@ -16,7 +16,8 @@ from .config import secret
 from .publish import IG_API
 
 JST = timezone(timedelta(hours=9))
-MEDIA_METRICS = ["reach", "saved", "likes", "comments", "shares", "total_interactions", "views"]
+MEDIA_METRICS = ["reach", "saved", "likes", "comments", "shares", "total_interactions", "views",
+                 "ig_reels_avg_watch_time"]  # 平均視聴時間（ミリ秒・リールのみ）。改善テストの副指標
 
 
 def _get(path: str, params: dict) -> requests.Response:

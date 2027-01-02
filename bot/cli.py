@@ -205,6 +205,17 @@ def cmd_preview_feed(args, cfg) -> None:
     print(f"確認用の一覧画像: {out}")
 
 
+def cmd_ab_report(args, cfg) -> None:
+    """改善テストの判定レポート。1行目は READY（判定できる）か WAIT。ワークフローが READY のときIssueにする。"""
+    from . import abtest
+    posted = json.loads(FEED_STATE.read_text()) if FEED_STATE.exists() else {}
+    ins_path = ROOT / "state" / "insights.json"
+    insights = json.loads(ins_path.read_text()) if ins_path.exists() else {}
+    ready, body = abtest.build(feed.load_posts(FEED_YAML), posted, insights, abtest.today_jst(datetime.now(timezone.utc)))
+    print("READY" if ready else "WAIT")
+    print(body)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="bot")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -217,9 +228,10 @@ def main() -> None:
     sub.add_parser("refresh-ig")
     sub.add_parser("insights")
     sub.add_parser("stock-check")
+    sub.add_parser("ab-report")
     args = ap.parse_args()
     cfg = load_config()
-    {"run": cmd_run, "publish": cmd_publish, "status": cmd_status, "preview-feed": cmd_preview_feed, "check-ig": cmd_check_ig, "refresh-ig": cmd_refresh_ig, "insights": cmd_insights, "stock-check": cmd_stock_check}[args.cmd](args, cfg)
+    {"run": cmd_run, "publish": cmd_publish, "status": cmd_status, "preview-feed": cmd_preview_feed, "check-ig": cmd_check_ig, "refresh-ig": cmd_refresh_ig, "insights": cmd_insights, "stock-check": cmd_stock_check, "ab-report": cmd_ab_report}[args.cmd](args, cfg)
 
 
 if __name__ == "__main__":

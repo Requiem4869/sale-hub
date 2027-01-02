@@ -31,6 +31,33 @@ def apply_format_defaults(posts: list[dict], cfg: dict) -> list[dict]:
     return posts
 
 
+# B形式（フック型）：問いかけ1.5秒 → 要点3枚×2.5秒 → 締め1.5秒（約10秒）
+HOOK_SEC, HOOK_POINT_SEC, HOOK_CLOSE_SEC, HOOK_MAX_POINTS = 1.5, 2.5, 1.5, 3
+
+
+def hook_slides(post: dict) -> list[dict]:
+    """style: hook の投稿を、動画用のスライド列（問いかけ・要点3枚まで・締め）に組み替える。"""
+    body = [dict(s, compact=True) if s["type"] == "point" else s
+            for s in post["slides"] if s["type"] not in ("cover", "closing")][:HOOK_MAX_POINTS]
+    closing = [s for s in post["slides"] if s["type"] == "closing"][-1:]
+    return [{"type": "hook", "text": post["hook"]}] + body + closing
+
+
+def reel_plan(post: dict) -> tuple[list[dict], list[float]]:
+    """動画に使うスライド列と、1枚ごとの表示秒数。"""
+    if post.get("style") == "hook":
+        slides = hook_slides(post)
+        durs = [HOOK_SEC] + [HOOK_POINT_SEC] * (len(slides) - 2) + [HOOK_CLOSE_SEC]
+        return slides, durs
+    from .reel import SEC_PER_SLIDE
+    return post["slides"], [SEC_PER_SLIDE] * len(post["slides"])
+
+
+def reel_seconds(post: dict) -> float:
+    from .reel import FADE
+    return round(sum(reel_plan(post)[1]) + FADE, 1)
+
+
 def render_all(posts: list[dict], public_dir: Path, cfg: dict, skip_reels: set | None = None) -> dict[str, int]:
     """skip_reels: 投稿済みなど動画を作らなくてよい投稿のid（毎時の処理時間を抑える）。"""
     apply_format_defaults(posts, cfg)
@@ -38,11 +65,17 @@ def render_all(posts: list[dict], public_dir: Path, cfg: dict, skip_reels: set |
     handle = cfg["brand"].get("instagram_handle", "")
     counts = {}
     for p in posts:
-        paths = render_post(p, public_dir / "feed" / p["id"], brand, handle)
+        out = public_dir / "feed" / p["id"]
+        paths = render_post(p, out, brand, handle)
         counts[p["id"]] = len(paths)
         if p.get("format") == "reel" and p["id"] not in (skip_reels or set()):
             from .reel import make_reel
-            make_reel(paths, public_dir / "feed" / p["id"], reel_title(p))
+            if p.get("style") == "hook":
+                slides, durs = reel_plan(p)
+                paths = render_post({**p, "slides": slides}, out / "hook", brand, handle)
+                make_reel(paths, out, reel_title(p), durations=durs, tops=[""] + [reel_title(p)] * (len(paths) - 1))
+            else:
+                make_reel(paths, out, reel_title(p))
     return counts
 
 

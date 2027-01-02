@@ -157,3 +157,47 @@ def test_bgm_length_and_not_silent(tmp_path):
         assert abs(w.getnframes() / w.getframerate() - 14.4) < 0.01
         a = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
     assert np.abs(a).max() > 10000, "BGMが無音になっていない"
+
+
+def test_hook_style_plan():
+    from bot import feed
+    post = {"id": "x", "style": "hook", "hook": "問いかけ", "slides": [
+        {"type": "cover", "title": ["t"]},
+        {"type": "point", "num": "01", "heading": "h1", "body": "b"},
+        {"type": "rows", "heading": "r", "rows": [["a", "b", "c"]]},
+        {"type": "point", "num": "03", "heading": "h3", "body": "b"},
+        {"type": "point", "num": "04", "heading": "h4", "body": "b"},
+        {"type": "closing", "title": "c"}]}
+    slides, durs = feed.reel_plan(post)
+    assert [s["type"] for s in slides] == ["hook", "point", "rows", "point", "closing"], "表紙を問いかけに替え、要点は3枚まで"
+    assert slides[1]["compact"] is True
+    assert durs == [1.5, 2.5, 2.5, 2.5, 1.5]
+    assert feed.reel_seconds(post) == 10.9
+    assert feed.reel_seconds({**post, "style": None}) == 21.4
+
+
+def test_ab_report_rules():
+    from datetime import date
+    from bot import abtest
+    posts, posted, insights = [], {}, {}
+    # 7組：Bが6組で勝つ
+    for k in range(7):
+        for arm, reach in (("A", 5), ("B", 20 if k < 6 else 1)):
+            pid = f"p{k}{arm}"
+            day = date(2027, 1, 11 + 2 * k + (arm == "B"))
+            posts.append({"id": pid, "ab_pair": k + 1, "date": day.isoformat(), "style": "hook" if arm == "B" else "standard",
+                          "hook": "q", "slides": [{"type": "cover", "title": ["t"]}, {"type": "point", "num": "1", "heading": "h", "body": "b"},
+                                                  {"type": "closing", "title": "c"}]})
+            posted[pid] = {"posted_at": f"{day.isoformat()}T20:05+09:00", "media_id": "m"}
+            snap_day = date.fromordinal(day.toordinal() + 4).isoformat()
+            insights.setdefault(snap_day, {"posts": {}})["posts"][pid] = {"reach": reach, "ig_reels_avg_watch_time": 3000}
+    ready, body = abtest.build(posts, posted, insights, date(2027, 1, 28))
+    assert ready and "B（フック型）を採用" in body and "6 / 7組" in body
+    d20 = "2027-01-20"   # 1/20時点：それまでの投稿と記録だけがある
+    ready, _ = abtest.build(posts, {k: v for k, v in posted.items() if v["posted_at"][:10] <= d20},
+                            {k: v for k, v in insights.items() if k <= d20}, date(2027, 1, 20))
+    assert not ready, "記録がそろうまでは判定しない"
+    for k in range(3):   # 3組をBの負けにすると不採用
+        insights[date(2027, 1, 16 + 2 * k).isoformat()]["posts"][f"p{k}B"]["reach"] = 0
+    _, body = abtest.build(posts, posted, insights, date(2027, 1, 28))
+    assert "延長" in body or "不採用" in body
